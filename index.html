@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Winnie's World</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>MOODY AESTHETICS</h1>
+  <p>Welcome To Winnie's World</p>
+  <img class="mood board" src="myphotos.jpg/1779577656556.png" alt="Aesthetic mood board" width="800" height="450">
+  <label for="upload" class="upload-box">🖤
+    <p>upload</p>
+  </label>
+  <input type="file" id="upload" hidden>
+  <div style="text-align:center; margin-top:40px;">
+    <div onclick="openNotebook()" class="notebook">
+      <p class="icon">📓</p>
+      <p>notebook</p>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <h2 class="gallery-title">✨ Showroom ✨</h2>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <!-- Viewer modal for gallery -->
+  <div id="viewerOverlay" class="viewer-overlay hidden" style="display:none;">
+    <div class="viewer-panel">
+      <div id="viewerContent"></div>
+      <div class="viewer-controls">
+        <button class="viewer-button" id="viewerDownload">Download</button>
+        <button class="viewer-button" id="viewerDelete">Delete</button>
+        <button class="viewer-button" id="viewerClose">Close</button>
+      </div>
+      <div class="viewer-nav">
+        <button id="viewerPrev">‹</button>
+        <button id="viewerNext">›</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notepadOverlay" class="notepad-overlay hidden" style="display: none;">
+    <div class="notepad-panel">
+      <div class="notepad-header">
+        <h2>Notebook</h2>
+        <button class="close-button" onclick="closeNotebook()">Close</button>
+      </div>
+      <div class="note-controls">
+        <input id="noteTitle" type="text" placeholder="Note title">
+        <textarea id="noteBody" placeholder="Write a new note..."></textarea>
+        <label class="image-upload">
+          Attach picture
+          <input id="noteImage" type="file" accept="image/*" multiple onchange="handleImagePreview()">
+        </label>
+        <div id="imagePreview" class="image-preview"></div>
+        <div class="note-actions">
+          <button class="save-note-button" onclick="saveNote()">Save note</button>
+          <button id="cancelEditButton" class="cancel-note-button hidden" onclick="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+      <div id="notesList" class="notes-list"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
